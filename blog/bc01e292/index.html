@@ -5,8 +5,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="msvalidate.01" content="BBA9017AD102486221BB4EEC0F83F64C" />
-	<meta name="description" content="Serialist 的博客">
-	<link rel="icon" href="/assets/image/favicon.png">
+	<meta name="description" content="无风无日夏至雨沥沥 - Serialist 的博客">
+	<link rel="icon" href="/assets/image/favicon.ico" type="image/x-icon">
+	<link rel="alternate" type="application/rss+xml" title="Serialist RSS" href="/rss.xml">
 	<title>无风无日夏至雨沥沥</title>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -20,7 +21,7 @@
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.min.css"
 		id="markdown-style">
 	<script>
-		// 唯一保留的内联脚本：在首帧渲染前同步应用主题，避免暗色模式下页面跳转「白一下」（FOUC）
+		// 首帧渲染前同步应用主题，避免暗色模式下页面跳转闪烁（FOUC）
 		(function () {
 			var dark = false;
 			try { dark = localStorage.getItem('darkMode') === 'true'; } catch (e) {}
@@ -32,12 +33,9 @@
 		})();
 	</script>
 	<link rel="stylesheet" href="/assets/style/global.css">
-	<link rel="stylesheet" href="/assets/style/timeline.css">
 </head>
 
 <body>
-	<div id="page-mask"></div>
-
 	<div id="side-drawer" class="side-drawer">
 		<div class="drawer-content">
 			<div class="drawer-header">菜单</div>
@@ -46,6 +44,7 @@
 				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
 				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"> 开往 </a>
+				<a href="/rss.xml" target="_blank" rel="noopener">RSS</a>
 			</div>
 		</div>
 		<div class="drawer-overlay" id="drawer-overlay"></div>
@@ -72,9 +71,13 @@
 				</a>
 			</div>
 
-			<button id="theme-toggle" class="theme-switch-btn">
+			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题">
 				<span class="material-icons" id="theme-icon">light_mode</span>
 			</button>
+
+			<a href="/rss.xml" target="_blank" class="nav-icon-link" aria-label="RSS 订阅" title="RSS 订阅" rel="noopener">
+				<span class="material-icons">rss_feed</span>
+			</a>
 
 			<a href="https://github.com/serialist" target="_blank" class="github-link" rel="noopener">
 				<img src="/assets/image/github-mark.svg" class="github-mark" alt="GitHub" width="24" height="24">
@@ -85,29 +88,25 @@
 	<div class="path-nav" id="path-nav"><a href="/">首页</a><span>/</span><a href="/blog/">博客</a><span>/</span><span>无风无日夏至雨沥沥</span></div>
 	<div class="content-container">
 		<div id="main-content" class="markdown-body"><p>2026，生日快乐。</p>
-<iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width=330 height=86 src="//music.163.com/outchain/player?type=2&id=2727346621&auto=1&height=66"></iframe>
-
-<p><img loading="lazy" decoding="async" src="../../assets/image/75639f159927.webp" alt="IMG_20260622_155606"></p>
-<p><img loading="lazy" decoding="async" src="../../assets/image/76bae55414d5.webp" alt="IMG_20260614_214935"></p>
-<p><img loading="lazy" decoding="async" src="../../assets/image/684630def952.webp" alt="IMG_20260602_141608"></p>
-<img loading="lazy" decoding="async" src="../../assets/image/IMG_20260513_140217.webp" alt="IMG_20260513_140217" style="zoom: 25%;" />
-
-<img loading="lazy" decoding="async" src="../../assets/image/IMG_20260522_152737.webp" alt="IMG_20260522_152737" style="zoom: 25%;" />
-
-<p><img loading="lazy" decoding="async" src="../../assets/image/5a7091fe8b8e.webp" alt="IMG_20260527_103251"></p>
-<p><img loading="lazy" decoding="async" src="../../assets/image/dcbce313a3a2.webp" alt="IMG_20260523_230612"></p>
-<p><img loading="lazy" decoding="async" src="../../assets/image/c9394d5957e1.webp" alt="IMG_20260602_062325"></p>
-<p><img loading="lazy" decoding="async" src="../../assets/image/028c34a4697a.webp" alt="IMG_20260602_145535"></p>
-<img loading="lazy" decoding="async" src="../../assets/image/IMG_20260528_213003-1782320344071-33.webp" alt="IMG_20260528_213003" style="zoom:25%;" />
-
-<p><img loading="lazy" decoding="async" src="../../assets/image/f262eab60310.webp" alt="IMG_20260604_175421"></p>
-<p><img loading="lazy" decoding="async" src="../../assets/image/d4324c3f4dea.webp" alt="IMG_20260530_190356"></p>
-<p>遗憾是春留在夏的落花，风融化不敢诀别春的我。</p>
+<iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width=330 height=86 src="//music.163.com/outchain/player?type=2&id=2727346621&height=66"></iframe>
+<p><img loading="lazy" decoding="async" src="./assets/75639f159927.webp" alt="IMG_20260622_155606" /></p>
+<p><img loading="lazy" decoding="async" src="./assets/76bae55414d5.webp" alt="IMG_20260614_214935" /></p>
+<p><img loading="lazy" decoding="async" src="./assets/684630def952.webp" alt="IMG_20260602_141608" /></p>
+<img loading="lazy" decoding="async" src="./assets/5b90a6fb41ab.webp" alt="IMG_20260513_140217" style="zoom: 25%;" />
+<img loading="lazy" decoding="async" src="./assets/054b41222d35.webp" alt="IMG_20260522_152737" style="zoom: 25%;" />
+<p><img loading="lazy" decoding="async" src="./assets/5a7091fe8b8e.webp" alt="IMG_20260527_103251" /></p>
+<p><img loading="lazy" decoding="async" src="./assets/dcbce313a3a2.webp" alt="IMG_20260523_230612" /></p>
+<p><img loading="lazy" decoding="async" src="./assets/c9394d5957e1.webp" alt="IMG_20260602_062325" /></p>
+<p><img loading="lazy" decoding="async" src="./assets/028c34a4697a.webp" alt="IMG_20260602_145535" /></p>
+<img loading="lazy" decoding="async" src="./assets/c896bd448be3.webp" alt="IMG_20260528_213003" style="zoom:25%;" />
+<p><img loading="lazy" decoding="async" src="./assets/f262eab60310.webp" alt="IMG_20260604_175421" /></p>
+<p><img loading="lazy" decoding="async" src="./assets/d4324c3f4dea.webp" alt="IMG_20260530_190356" /></p>
+<p>遗憾是春留给夏的落花，风融化不敢诀别春的我。</p>
 <p>明天会更好吗？</p>
 </div>
 	</div>
 
-	<img src="/assets/image/sirinkawaii.gif" class="sirinkawaii" id="sirinkawaii" alt="">
+	<img data-src="/assets/image/sirinkawaii.webp" class="sirinkawaii" id="sirinkawaii" alt="">
 
 	<footer>
 		<div class="footer-content">

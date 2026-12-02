@@ -5,8 +5,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="msvalidate.01" content="BBA9017AD102486221BB4EEC0F83F64C" />
-	<meta name="description" content="Serialist 的博客">
-	<link rel="icon" href="/assets/image/favicon.png">
+	<meta name="description" content="大小端字节序 - Serialist 的博客">
+	<link rel="icon" href="/assets/image/favicon.ico" type="image/x-icon">
+	<link rel="alternate" type="application/rss+xml" title="Serialist RSS" href="/rss.xml">
 	<title>大小端字节序</title>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -20,7 +21,7 @@
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.min.css"
 		id="markdown-style">
 	<script>
-		// 唯一保留的内联脚本：在首帧渲染前同步应用主题，避免暗色模式下页面跳转「白一下」（FOUC）
+		// 首帧渲染前同步应用主题，避免暗色模式下页面跳转闪烁（FOUC）
 		(function () {
 			var dark = false;
 			try { dark = localStorage.getItem('darkMode') === 'true'; } catch (e) {}
@@ -32,12 +33,9 @@
 		})();
 	</script>
 	<link rel="stylesheet" href="/assets/style/global.css">
-	<link rel="stylesheet" href="/assets/style/timeline.css">
 </head>
 
 <body>
-	<div id="page-mask"></div>
-
 	<div id="side-drawer" class="side-drawer">
 		<div class="drawer-content">
 			<div class="drawer-header">菜单</div>
@@ -46,6 +44,7 @@
 				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
 				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"> 开往 </a>
+				<a href="/rss.xml" target="_blank" rel="noopener">RSS</a>
 			</div>
 		</div>
 		<div class="drawer-overlay" id="drawer-overlay"></div>
@@ -72,9 +71,13 @@
 				</a>
 			</div>
 
-			<button id="theme-toggle" class="theme-switch-btn">
+			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题">
 				<span class="material-icons" id="theme-icon">light_mode</span>
 			</button>
+
+			<a href="/rss.xml" target="_blank" class="nav-icon-link" aria-label="RSS 订阅" title="RSS 订阅" rel="noopener">
+				<span class="material-icons">rss_feed</span>
+			</a>
 
 			<a href="https://github.com/serialist" target="_blank" class="github-link" rel="noopener">
 				<img src="/assets/image/github-mark.svg" class="github-mark" alt="GitHub" width="24" height="24">
@@ -87,9 +90,11 @@
 		<div id="main-content" class="markdown-body"><h1>大小端字节序</h1>
 <p>在数据储存中：</p>
 <ul>
-<li><p>数据<strong>低</strong>位 对 地址低位，称为<strong>小端模式</strong>；</p>
+<li>
+<p>数据<strong>低</strong>位 对 地址低位，称为<strong>小端模式</strong>；</p>
 </li>
-<li><p>数据<strong>高</strong>位 对 地址低位，称为<strong>大端模式</strong>。</p>
+<li>
+<p>数据<strong>高</strong>位 对 地址低位，称为<strong>大端模式</strong>。</p>
 </li>
 </ul>
 <p>STM32 单片机使用小端模式。</p>
@@ -97,7 +102,8 @@
 <p>下面有三段代码，用于拆分 uint16_t 到 uint8_t，为了使用串口发送。</p>
 <p>请分析 buf[1] 和 buf[2] 各是多少？</p>
 <ol>
-<li><p>使用指针</p>
+<li>
+<p>使用指针</p>
 <pre><code class="language-c">uint16_t foo = 0x0066CCFF;
 uint8_t buf[8];
 
@@ -107,7 +113,8 @@ buf[1] =  *p;
 buf[2] =  *(p + 1);
 </code></pre>
 </li>
-<li><p>使用移位</p>
+<li>
+<p>使用移位</p>
 <pre><code class="language-c">uint16_t foo = 0x0066CCFF;
 uint8_t buf[8];
 
@@ -115,11 +122,12 @@ buf[1] = foo &gt;&gt; 8 &amp; 0xFF;
 buf[2] = foo &amp; 0xFF;
 </code></pre>
 </li>
-<li><p>使用 union 联合体</p>
+<li>
+<p>使用 union 联合体</p>
 <pre><code class="language-c">uint16_t foo = 0x0066CCFF;
 uint8_t buf[8];
 
-enum
+union
 {
     float u16;
     uint8_t u8[2];
@@ -149,7 +157,7 @@ buf[2] =  u16_to_u8.u8[1];
 </div>
 	</div>
 
-	<img src="/assets/image/sirinkawaii.gif" class="sirinkawaii" id="sirinkawaii" alt="">
+	<img data-src="/assets/image/sirinkawaii.webp" class="sirinkawaii" id="sirinkawaii" alt="">
 
 	<footer>
 		<div class="footer-content">

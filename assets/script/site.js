@@ -1,6 +1,5 @@
 /**
- * 静态站点的纯 UI 逻辑：主题切换、侧边抽屉、标题闪烁、Mermaid/MathJax 渲染触发。
- * 正文内容已在构建时由 build.js 预渲染为 HTML，这里不再做 markdown 解析。
+ * 静态站点的纯 UI 逻辑：主题切换、侧边抽屉、标题闪烁、看板娘按需加载、Mermaid/MathJax 渲染触发。
  */
 
 // 主题管理
@@ -50,12 +49,20 @@ drawer.el?.querySelector('.drawer-links')?.addEventListener('click', (e) => {
 window.onfocus = () => { document.title = SITE_CONFIG.IN_TITLE; };
 window.onblur = () => { document.title = SITE_CONFIG.OUT_TITLE; };
 
-// 右下角看板娘 gif：宽屏显示、窄屏隐藏（从原 inline onload 抽出）
+// 右下角看板娘：仅宽屏时才加载并显示，避免移动端白白消耗流量
 const kawaii = document.getElementById('sirinkawaii');
 if (kawaii) {
-	const checkKawaii = () => { kawaii.style.display = window.innerWidth >= 768 ? 'block' : 'none'; };
-	if (kawaii.complete) checkKawaii();
-	else kawaii.addEventListener('load', checkKawaii);
+	const checkKawaii = () => {
+		if (window.innerWidth >= 768) {
+			if (!kawaii.getAttribute('src') && kawaii.dataset.src) {
+				kawaii.setAttribute('src', kawaii.dataset.src);
+			}
+			kawaii.style.display = 'block';
+		} else {
+			kawaii.style.display = 'none';
+		}
+	};
+	checkKawaii();
 	window.addEventListener('resize', checkKawaii);
 }
 
@@ -63,7 +70,6 @@ if (kawaii) {
 document.addEventListener('DOMContentLoaded', () => {
 	ThemeManager.init();
 
-	// MathJax 公式（保留浏览器渲染）
 	const runMath = () => {
 		if (window.MathJax) {
 			MathJax.typesetClear();
@@ -71,7 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 	};
 
-	// Mermaid 图表（保留浏览器渲染），完成后渲染公式（顺序与原 global.js 一致）
 	if (window.mermaid) {
 		mermaid.run({
 			nodes: document.querySelectorAll('.language-mermaid')

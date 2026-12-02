@@ -5,8 +5,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="msvalidate.01" content="BBA9017AD102486221BB4EEC0F83F64C" />
-	<meta name="description" content="Serialist 的博客">
-	<link rel="icon" href="/assets/image/favicon.png">
+	<meta name="description" content="博客踩坑记录 - Serialist 的博客">
+	<link rel="icon" href="/assets/image/favicon.ico" type="image/x-icon">
+	<link rel="alternate" type="application/rss+xml" title="Serialist RSS" href="/rss.xml">
 	<title>博客踩坑记录</title>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -20,7 +21,7 @@
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.min.css"
 		id="markdown-style">
 	<script>
-		// 唯一保留的内联脚本：在首帧渲染前同步应用主题，避免暗色模式下页面跳转「白一下」（FOUC）
+		// 首帧渲染前同步应用主题，避免暗色模式下页面跳转闪烁（FOUC）
 		(function () {
 			var dark = false;
 			try { dark = localStorage.getItem('darkMode') === 'true'; } catch (e) {}
@@ -32,12 +33,9 @@
 		})();
 	</script>
 	<link rel="stylesheet" href="/assets/style/global.css">
-	<link rel="stylesheet" href="/assets/style/timeline.css">
 </head>
 
 <body>
-	<div id="page-mask"></div>
-
 	<div id="side-drawer" class="side-drawer">
 		<div class="drawer-content">
 			<div class="drawer-header">菜单</div>
@@ -46,6 +44,7 @@
 				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
 				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"> 开往 </a>
+				<a href="/rss.xml" target="_blank" rel="noopener">RSS</a>
 			</div>
 		</div>
 		<div class="drawer-overlay" id="drawer-overlay"></div>
@@ -72,9 +71,13 @@
 				</a>
 			</div>
 
-			<button id="theme-toggle" class="theme-switch-btn">
+			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题">
 				<span class="material-icons" id="theme-icon">light_mode</span>
 			</button>
+
+			<a href="/rss.xml" target="_blank" class="nav-icon-link" aria-label="RSS 订阅" title="RSS 订阅" rel="noopener">
+				<span class="material-icons">rss_feed</span>
+			</a>
 
 			<a href="https://github.com/serialist" target="_blank" class="github-link" rel="noopener">
 				<img src="/assets/image/github-mark.svg" class="github-mark" alt="GitHub" width="24" height="24">
@@ -96,7 +99,7 @@
 </ul>
 <p>此外，我倾向于开启用<code>Tab</code>做缩进符，建议开启。</p>
 <p>你还可以通过下面这个选项，在右键菜单添加<code>创建 md 文件</code>的快捷项：</p>
-<p><img loading="lazy" decoding="async" src="../../assets/image/a1abc2be5136.webp" alt="image-20260410161201713"></p>
+<p><img loading="lazy" decoding="async" src="./assets/a1abc2be5136.webp" alt="image-20260410161201713" /></p>
 <h3>自定义命令行导出文件</h3>
 <p>在<code>偏好设置 - 导出</code>中，你还可以自定义命令行命令，来自定义操作</p>
 <p>我在自己的博客仓库中编写了<code>manage.py</code>来处理文件，所以可以调用：</p>
@@ -112,84 +115,87 @@
 <li>不渲染</li>
 </ol>
 <ul>
-<li><p>先 marked 渲染导致公式内部有问题</p>
-<p>  解决方法：先把公式保护起来，渲染 md 后再放回去渲染 tex 公式</p>
+<li>
+<p>先 marked 渲染导致公式内部有问题</p>
+<p>解决方法：先把公式保护起来，渲染 md 后再放回去渲染 tex 公式</p>
 <pre><code class="language-javascript">const MathProtector = {
-    blockMath: [],
-    inlineMath: [],
+	blockMath: [],
+	inlineMath: [],
 
-    protect(md) {
-        this.blockMath = [];
-        this.inlineMath = [];
+	protect(md) {
+		this.blockMath = [];
+		this.inlineMath = [];
 
-        return md.replace(/(```[\s\S]*?```|`[^`\n]+`)|(\$\$[\s\S]+?\$\$)|(\$[^$\n]+\$)/g, (match, code, block, inline) =&gt; {
-            // 如果代码块，不动，防止代码块被误处理
-            if (code) return code;
+		return md.replace(/(```[\s\S]*?```|`[^`\n]+`)|(\$\$[\s\S]+?\$\$)|(\$[^$\n]+\$)/g, (match, code, block, inline) =&gt; {
+			// 如果代码块，不动，防止代码块被误处理
+			if (code) return code;
 
-            // 如果行间公式
-            if (block) {
-                const formula = block.slice(2, -2);
-                const index = this.blockMath.length;
-                this.blockMath.push(`$$ \n\\displaylines{${formula}} \n$$`);
-                return `\n\n&lt;div id=&quot;BLOCK_MATH_${index}&quot;&gt;&lt;/div&gt;\n\n`;
-            }
+			// 如果行间公式
+			if (block) {
+				const formula = block.slice(2, -2);
+				const index = this.blockMath.length;
+				this.blockMath.push(`$$ \n\\displaylines{${formula}} \n$$`);
+				return `\n\n&lt;div id=&quot;BLOCK_MATH_${index}&quot;&gt;&lt;/div&gt;\n\n`;
+			}
 
-            // 如果行内公式
-            if (inline) {
-                const formula = inline.slice(1, -1);
-                // 如果只有一个$就跳过
-                if (formula.trim().length === 0) return inline;
-                const index = this.inlineMath.length;
-                this.inlineMath.push(`$${formula}$`);
-                return `INLINE_MATH_${index}`;
-            }
+			// 如果行内公式
+			if (inline) {
+				const formula = inline.slice(1, -1);
+				// 如果只有一个$就跳过
+				if (formula.trim().length === 0) return inline;
+				const index = this.inlineMath.length;
+				this.inlineMath.push(`$${formula}$`);
+				return `INLINE_MATH_${index}`;
+			}
 
-            return match;
-        });
-    },
+			return match;
+		});
+	},
 
-    restore(html) {
-        // 还原行内
-        this.inlineMath.forEach((math, i) =&gt; {
-            html = html.replace(`INLINE_MATH_${i}`, math);
-        });
-        return html;
-    },
+	restore(html) {
+		// 还原行内
+		this.inlineMath.forEach((math, i) =&gt; {
+			html = html.replace(`INLINE_MATH_${i}`, math);
+		});
+		return html;
+	},
 
-    restoreBlocks(container) {
-        // 还原块级
-        this.blockMath.forEach((math, i) =&gt; {
-            const el = container.querySelector(`#BLOCK_MATH_${i}`);
-            if (el) el.outerHTML = math;
-        });
-    }
+	restoreBlocks(container) {
+		// 还原块级
+		this.blockMath.forEach((math, i) =&gt; {
+			const el = container.querySelector(`#BLOCK_MATH_${i}`);
+			if (el) el.outerHTML = math;
+		});
+	}
 };
 </code></pre>
 </li>
 </ul>
 <ol start="2">
-<li><p>不换行，行间公式用<code>\\</code>来换行有问题</p>
-<p> 可能是某些奇妙问题，我具体也不知道为什么。</p>
-<p> 解决方案：给行间公式整体加上<code>\displaylines{  &lt;content&gt;  }</code>（在上面的代码里）</p>
+<li>
+<p>不换行，行间公式用<code>\\</code>来换行有问题</p>
+<p>可能是某些奇妙问题，我具体也不知道为什么。</p>
+<p>解决方案：给行间公式整体加上<code>\displaylines{  &lt;content&gt;  }</code>（在上面的代码里）</p>
 <blockquote>
 <p>感谢大佬踩坑，这篇博客还有许多其他 MathJax 的坑：<a href="https://adaning.github.io/posts/33457.html#toc-heading-4">MathJax常见问题 | DaNing的博客</a></p>
 </blockquote>
 </li>
-<li><p>某些功能用不了</p>
-<p> AI 说不能换行、<code>\mathbf{}</code>不能用，也可能是需要加 packages 中的配置。</p>
-<p> 但是实测好像没什么影响，在这里给一个配置仅供参考：</p>
+<li>
+<p>某些功能用不了</p>
+<p>AI 说不能换行、<code>\mathbf{}</code>不能用，也可能是需要加 packages 中的配置。</p>
+<p>但是实测好像没什么影响，在这里给一个配置仅供参考：</p>
 <pre><code class="language-javascript">window.MathJax = {
-            tex: {
-                inlineMath: [[&#39;$&#39;, &#39;$&#39;], [&#39;\\(&#39;, &#39;\\)&#39;]],
-                displayMath: [[&#39;$$&#39;, &#39;$$&#39;], [&#39;\\[&#39;, &#39;\\]&#39;]],
-                processEscapes: true,
-                packages: { &#39;[+]&#39;: [&#39;boldsymbol&#39;, &#39;ams&#39;] }
-            },
-            options: {
-                skipHtmlTags: [&#39;script&#39;, &#39;noscript&#39;, &#39;style&#39;, &#39;textarea&#39;, &#39;pre&#39;, &#39;code&#39;],
-                ignoreHtmlClass: &#39;tex2jax_ignore&#39;
-            }
-        };
+			tex: {
+				inlineMath: [['$', '$'], ['\\(', '\\)']],
+				displayMath: [['$$', '$$'], ['\\[', '\\]']],
+				processEscapes: true,
+				packages: { '[+]': ['boldsymbol', 'ams'] }
+			},
+			options: {
+				skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+				ignoreHtmlClass: 'tex2jax_ignore'
+			}
+		};
 </code></pre>
 </li>
 </ol>
@@ -197,15 +203,15 @@
 <p>marked.js 渲染代码块时，渲染成如<code>&lt;code class=&quot;language-js&quot;&gt;  console.log(&quot;0721&quot;)  &lt;/code&gt;</code>的形式。如果是mermaid，他就属于类<code>language-mermaid</code>。</p>
 <p>但是 mermaid 库默认识别的类名是<code>.mermaid</code>，需要自己取<code>.language-mermaid</code>扔给渲染库。</p>
 <pre><code class="language-javascript">if (window.mermaid) {
-    await mermaid.run({
-    nodes: mainContent.querySelectorAll(&#39;.language-mermaid&#39;)
-    }).catch(err =&gt; console.error(&#39;Mermaid Error:&#39;, err));
+	await mermaid.run({
+	nodes: mainContent.querySelectorAll('.language-mermaid')
+	}).catch(err =&gt; console.error('Mermaid Error:', err));
 }
 </code></pre>
 </div>
 	</div>
 
-	<img src="/assets/image/sirinkawaii.gif" class="sirinkawaii" id="sirinkawaii" alt="">
+	<img data-src="/assets/image/sirinkawaii.webp" class="sirinkawaii" id="sirinkawaii" alt="">
 
 	<footer>
 		<div class="footer-content">

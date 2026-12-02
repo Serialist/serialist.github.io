@@ -5,8 +5,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="msvalidate.01" content="BBA9017AD102486221BB4EEC0F83F64C" />
-	<meta name="description" content="Serialist 的博客">
-	<link rel="icon" href="/assets/image/favicon.png">
+	<meta name="description" content="PID 控制器 - 1 - Serialist 的博客">
+	<link rel="icon" href="/assets/image/favicon.ico" type="image/x-icon">
+	<link rel="alternate" type="application/rss+xml" title="Serialist RSS" href="/rss.xml">
 	<title>PID 控制器 - 1</title>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -20,7 +21,7 @@
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.min.css"
 		id="markdown-style">
 	<script>
-		// 唯一保留的内联脚本：在首帧渲染前同步应用主题，避免暗色模式下页面跳转「白一下」（FOUC）
+		// 首帧渲染前同步应用主题，避免暗色模式下页面跳转闪烁（FOUC）
 		(function () {
 			var dark = false;
 			try { dark = localStorage.getItem('darkMode') === 'true'; } catch (e) {}
@@ -32,12 +33,9 @@
 		})();
 	</script>
 	<link rel="stylesheet" href="/assets/style/global.css">
-	<link rel="stylesheet" href="/assets/style/timeline.css">
 </head>
 
 <body>
-	<div id="page-mask"></div>
-
 	<div id="side-drawer" class="side-drawer">
 		<div class="drawer-content">
 			<div class="drawer-header">菜单</div>
@@ -46,6 +44,7 @@
 				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
 				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"> 开往 </a>
+				<a href="/rss.xml" target="_blank" rel="noopener">RSS</a>
 			</div>
 		</div>
 		<div class="drawer-overlay" id="drawer-overlay"></div>
@@ -72,9 +71,13 @@
 				</a>
 			</div>
 
-			<button id="theme-toggle" class="theme-switch-btn">
+			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题">
 				<span class="material-icons" id="theme-icon">light_mode</span>
 			</button>
+
+			<a href="/rss.xml" target="_blank" class="nav-icon-link" aria-label="RSS 订阅" title="RSS 订阅" rel="noopener">
+				<span class="material-icons">rss_feed</span>
+			</a>
 
 			<a href="https://github.com/serialist" target="_blank" class="github-link" rel="noopener">
 				<img src="/assets/image/github-mark.svg" class="github-mark" alt="GitHub" width="24" height="24">
@@ -100,9 +103,6 @@ x = \begin{pmatrix} 倾角 \\ 倾角角速度 \\ 位移 \\ 速度 \end{pmatrix} 
 x_t, u_t \overset{f}{\rightarrow}x_{t+1}
 } 
 $$
-
-
-
 <blockquote>
 <p>实际状态转移方程，应该写为$\dot x = f(x,u)$，不过为了方便可以理解为这种时间的递推关系</p>
 </blockquote>
@@ -147,37 +147,31 @@ $$
 e = x_{target} - x_{measure}
 } 
 $$
-
-
-
 <p>对于控制量 u，设 $T_i$ 是积分时间，$T_d$ 是微分时间，有</p>
 $$ 
 \displaylines{
 u = K_p ( e + \frac{1}{T_i} \int^t_0 e \ dt + T_d \frac{de}{dt} )
 } 
 $$
-
-
-
 <p>这个公式实在反人类，所以简化：</p>
 $$ 
 \displaylines{
 u = K_p \cdot e + K_i \cdot \int e + K_d \cdot \dot e
 } 
 $$
-
-
-
 <blockquote>
 <p>$\dot e$ 即 e 的微分，这是一种常用的表示。</p>
 </blockquote>
 <p>我们发现它分三项：</p>
 <ul>
-<li><p>比例项：e 乘比例</p>
+<li>
+<p>比例项：e 乘比例</p>
 </li>
-<li><p>积分项：积分乘比例</p>
+<li>
+<p>积分项：积分乘比例</p>
 </li>
-<li><p>微分项：微分乘比例</p>
+<li>
+<p>微分项：微分乘比例</p>
 </li>
 </ul>
 <p>比例（Proportion），积分（Integration），微分（Differentiation），取首字母故曰 PID。</p>
@@ -193,9 +187,6 @@ $$
 u = K_p \cdot e
 } 
 $$
-
-
-
 <p>这时 $K_p$ 越大，反应越大。</p>
 <p>但我们不幸的发现，这就是是<strong>胡克定律</strong>：控制器相当于<strong>弹簧</strong>，木块做简谐运动！</p>
 <p>考虑阻力时，确实会逐渐停止，但不一定停得快，正常我们也不希望有摩擦。</p>
@@ -207,9 +198,6 @@ $$
 u = K_p \cdot e + K_d \cdot \dot e
 } 
 $$
-
-
-
 <p>微分项可以理解为根据误差变化率提前“刹车”，抑制超调与震荡（目标值恒定时，$\dot e = \dot x_0 - \dot x = -\dot x$，此时微分项与木块速度负相关）。这时的 PD 控制器就是<strong>有阻力的弹簧</strong>：震幅度减小，逐渐停在 $x_0$。</p>
 <p>其实微分项也可以理解为：</p>
 $$ 
@@ -217,9 +205,6 @@ $$
 K_d \cdot \dot e = -K_d \cdot \dot x
 } 
 $$
-
-
-
 <p>即通过误差的变化率，间接对木块速度进行调节：x 偏离目标远时，位移项发力；接近目标时，误差变化率主导，让木块速度逐渐趋近于 0。</p>
 <p>PD 控制器，在没有持续外力干扰时，大部分情况够用了。但如果加个外力呢？</p>
 <h3>静态误差：加积分（PID 控制器）</h3>
@@ -235,9 +220,6 @@ $$
 u = K_p \cdot e + K_i \cdot \int e + K_d \cdot \dot e
 } 
 $$
-
-
-
 <p>一直偏移，就一直积分，积分项就不断增大，最终抵消误差。</p>
 <p>我们最终得到了完整的 PID 控制器。</p>
 <h2>PID 控制器的代码部署</h2>
@@ -250,8 +232,6 @@ $$
 \dot e_t = \frac{e_t - e_{t-1}}{\Delta T}
 } 
 $$
-
-
 <p>其中 $\Delta T$ 就是循环周期，$e_t$ 这样的变量就是指 e 在第 t 时刻的值。</p>
 <p>我们写成 c 代码：</p>
 <pre><code class="language-c">int main(){
@@ -412,7 +392,7 @@ int main(){
 </div>
 	</div>
 
-	<img src="/assets/image/sirinkawaii.gif" class="sirinkawaii" id="sirinkawaii" alt="">
+	<img data-src="/assets/image/sirinkawaii.webp" class="sirinkawaii" id="sirinkawaii" alt="">
 
 	<footer>
 		<div class="footer-content">
