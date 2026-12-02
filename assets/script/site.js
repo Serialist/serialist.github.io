@@ -99,8 +99,8 @@ document.addEventListener('DOMContentLoaded', () => {
 	initHomeViewSwitcher();
 
 	const runMath = () => {
-		if (window.MathJax) {
-			MathJax.typesetClear();
+		if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+			if (typeof MathJax.typesetClear === 'function') MathJax.typesetClear();
 			MathJax.typesetPromise().catch(console.error);
 		}
 	};
