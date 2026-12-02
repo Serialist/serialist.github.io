@@ -66,9 +66,37 @@ if (kawaii) {
 	window.addEventListener('resize', checkKawaii);
 }
 
+// 首页 Post / 归档视图平滑折叠切换
+const initHomeViewSwitcher = () => {
+	const feed = document.getElementById('home-feed');
+	const buttons = document.querySelectorAll('.view-btn[data-view]');
+	if (!feed || !buttons.length) return;
+
+	const setView = (mode) => {
+		const isArchive = mode === 'archive';
+		feed.classList.toggle('is-archive', isArchive);
+		buttons.forEach((btn) => {
+			const active = btn.dataset.view === mode;
+			btn.classList.toggle('active', active);
+			btn.setAttribute('aria-selected', active ? 'true' : 'false');
+		});
+		try { sessionStorage.setItem('homeViewMode', mode); } catch (e) {}
+	};
+
+	buttons.forEach((btn) => {
+		btn.addEventListener('click', () => setView(btn.dataset.view));
+	});
+
+	try {
+		const saved = sessionStorage.getItem('homeViewMode');
+		if (saved === 'archive') setView('archive');
+	} catch (e) {}
+};
+
 // 初始化与渲染触发
 document.addEventListener('DOMContentLoaded', () => {
 	ThemeManager.init();
+	initHomeViewSwitcher();
 
 	const runMath = () => {
 		if (window.MathJax) {

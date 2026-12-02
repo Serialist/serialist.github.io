@@ -5,19 +5,16 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="msvalidate.01" content="BBA9017AD102486221BB4EEC0F83F64C" />
-	<meta name="description" content="使用 ffmpeg 简单压缩视频 - Serialist 的博客">
+	<meta name="description" content="ffmpeg是一个相当优秀的、开源的、音频视频图片处理框架。 因为英语课需要做presentation并拍视频但是手机默认画质高导致视频太大上无法上传学校课程平台网站所以顺便了解了ffmpeg其实还是很好用的。 使用参数说明 ffmpeg 用命令行执行，如： 后加输入文件 ，命令…">
 	<link rel="icon" href="/assets/image/favicon.ico" type="image/x-icon">
 	<link rel="alternate" type="application/rss+xml" title="Serialist RSS" href="/rss.xml">
 	<title>使用 ffmpeg 简单压缩视频</title>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="preconnect" href="https://unpkg.com" crossorigin>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-	<link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
 	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-	<script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.min.css"
 		id="markdown-style">
 	<script>
@@ -40,10 +37,11 @@
 		<div class="drawer-content">
 			<div class="drawer-header">菜单</div>
 			<div class="drawer-links">
+				<a href="/">首页</a>
+				<a href="/search/">搜索</a>
 				<a href="/about/">关于</a>
-				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
-				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"> 开往 </a>
+				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往</a>
 				<a href="/rss.xml" target="_blank" rel="noopener">RSS</a>
 			</div>
 		</div>
@@ -59,19 +57,19 @@
 			</button>
 			<a href="/" class="nav-logo" id="site-logo">Serialist</a>
 			<div class="nav-links desktop-only">
+				<a href="/search/">搜索</a>
 				<a href="/about/">关于</a>
-				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
 			</div>
 		</div>
 		<div class="nav-right">
 			<div class="nav-links desktop-only">
 				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" class="nav-icon-link">
-					<mdui-icon name="train"></mdui-icon> 开往
+					<span class="material-icons nav-mi">train</span> 开往
 				</a>
 			</div>
 
-			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题">
+			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题" title="切换主题">
 				<span class="material-icons" id="theme-icon">light_mode</span>
 			</button>
 
@@ -85,9 +83,18 @@
 			</a>
 		</div>
 	</nav>
-	<div class="path-nav" id="path-nav"><a href="/">首页</a><span>/</span><a href="/blog/">博客</a><span>/</span><span>使用 ffmpeg 简单压缩视频</span></div>
+
+	<div class="path-nav" id="path-nav">
+		<a href="/">首页</a><span class="path-sep">/</span><a href="/blog/">博客</a><span class="path-sep">/</span><span class="path-current">使用 ffmpeg 简单压缩视频</span></div>
+
 	<div class="content-container">
-		<div id="main-content" class="markdown-body"><h1>使用 ffmpeg 简单压缩视频</h1>
+		<div id="main-content" class="markdown-body">
+<div class="post-meta">
+	<span class="post-meta-item">发布于 2026-04-30</span>
+	<span class="post-meta-dot">·</span>
+	<span class="post-meta-item">更新于 2026-12-02</span>
+</div>
+<h1>使用 ffmpeg 简单压缩视频</h1>
 <p>ffmpeg是一个相当优秀的、开源的、音频视频图片处理框架。</p>
 <blockquote>
 <p>因为英语课需要做presentation并拍视频但是手机默认画质高导致视频太大上无法上传学校课程平台网站所以顺便了解了ffmpeg其实还是很好用的。</p>
@@ -119,7 +126,8 @@ fast 是一个折中的选择，你可以根据需求选择 ultrafast, medium, s
 <p>设置音频比特率为 128 kbps</p>
 </li>
 </ul>
-</div>
+
+		</div>
 	</div>
 
 	<img data-src="/assets/image/sirinkawaii.webp" class="sirinkawaii" id="sirinkawaii" alt="">
@@ -131,9 +139,7 @@ fast 是一个折中的选择，你可以根据需求选择 ultrafast, medium, s
 		</div>
 	</footer>
 
-	
 	<script src="/assets/script/config.js"></script>
-	
 	<script src="/assets/script/site.js" defer></script>
 </body>
 

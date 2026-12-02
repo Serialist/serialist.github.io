@@ -5,19 +5,16 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="msvalidate.01" content="BBA9017AD102486221BB4EEC0F83F64C" />
-	<meta name="description" content="编译器关键字 - Serialist 的博客">
+	<meta name="description" content="各种编译器会自己定义一些关键字，他们不是标准语法（c99、c++11）中的，而是编译器自己的一些编译和优化操作。 字节对齐 在嵌入式开发中，内存对齐（Alignment）与打包（Packing）是决定数据结构在内存中如何排列的关键。理解 和 的区别，以及 C99/C++11 对其…">
 	<link rel="icon" href="/assets/image/favicon.ico" type="image/x-icon">
 	<link rel="alternate" type="application/rss+xml" title="Serialist RSS" href="/rss.xml">
 	<title>编译器关键字</title>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="preconnect" href="https://unpkg.com" crossorigin>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-	<link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
 	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-	<script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.min.css"
 		id="markdown-style">
 	<script>
@@ -40,10 +37,11 @@
 		<div class="drawer-content">
 			<div class="drawer-header">菜单</div>
 			<div class="drawer-links">
+				<a href="/">首页</a>
+				<a href="/search/">搜索</a>
 				<a href="/about/">关于</a>
-				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
-				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"> 开往 </a>
+				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往</a>
 				<a href="/rss.xml" target="_blank" rel="noopener">RSS</a>
 			</div>
 		</div>
@@ -59,19 +57,19 @@
 			</button>
 			<a href="/" class="nav-logo" id="site-logo">Serialist</a>
 			<div class="nav-links desktop-only">
+				<a href="/search/">搜索</a>
 				<a href="/about/">关于</a>
-				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
 			</div>
 		</div>
 		<div class="nav-right">
 			<div class="nav-links desktop-only">
 				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" class="nav-icon-link">
-					<mdui-icon name="train"></mdui-icon> 开往
+					<span class="material-icons nav-mi">train</span> 开往
 				</a>
 			</div>
 
-			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题">
+			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题" title="切换主题">
 				<span class="material-icons" id="theme-icon">light_mode</span>
 			</button>
 
@@ -85,9 +83,16 @@
 			</a>
 		</div>
 	</nav>
-	<div class="path-nav" id="path-nav"><a href="/">首页</a><span>/</span><a href="/blog/">博客</a><span>/</span><span>编译器关键字</span></div>
+
+	<div class="path-nav" id="path-nav">
+		<a href="/">首页</a><span class="path-sep">/</span><a href="/blog/">博客</a><span class="path-sep">/</span><span class="path-current">编译器关键字</span></div>
+
 	<div class="content-container">
-		<div id="main-content" class="markdown-body"><h1>编译器关键字</h1>
+		<div id="main-content" class="markdown-body">
+<div class="post-meta">
+	<span class="post-meta-item">发布于 2026-07-09</span>
+</div>
+<h1>编译器关键字</h1>
 <p>各种编译器会自己定义一些关键字，他们不是标准语法（c99、c++11）中的，而是编译器自己的一些编译和优化操作。</p>
 <h2>字节对齐</h2>
 <p>在嵌入式开发中，内存对齐（Alignment）与打包（Packing）是决定数据结构在内存中如何排列的关键。理解 <code>pragma pack</code> 和 <code>attribute((packed))</code> 的区别，以及 C99/C++11 对其的支持，是编写底层驱动（如 CAN 协议解析）的基础。</p>
@@ -157,7 +162,8 @@ struct Foo{
 }
 </code></pre>
 </blockquote>
-</div>
+
+		</div>
 	</div>
 
 	<img data-src="/assets/image/sirinkawaii.webp" class="sirinkawaii" id="sirinkawaii" alt="">
@@ -169,9 +175,7 @@ struct Foo{
 		</div>
 	</footer>
 
-	
 	<script src="/assets/script/config.js"></script>
-	
 	<script src="/assets/script/site.js" defer></script>
 </body>
 

@@ -11,13 +11,10 @@
 	<title>Serialist</title>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="preconnect" href="https://unpkg.com" crossorigin>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-	<link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
 	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-	<script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.min.css"
 		id="markdown-style">
 	<script>
@@ -40,10 +37,11 @@
 		<div class="drawer-content">
 			<div class="drawer-header">菜单</div>
 			<div class="drawer-links">
+				<a href="/">首页</a>
+				<a href="/search/">搜索</a>
 				<a href="/about/">关于</a>
-				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
-				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"> 开往 </a>
+				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往</a>
 				<a href="/rss.xml" target="_blank" rel="noopener">RSS</a>
 			</div>
 		</div>
@@ -59,19 +57,19 @@
 			</button>
 			<a href="/" class="nav-logo" id="site-logo">Serialist</a>
 			<div class="nav-links desktop-only">
+				<a href="/search/">搜索</a>
 				<a href="/about/">关于</a>
-				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
 			</div>
 		</div>
 		<div class="nav-right">
 			<div class="nav-links desktop-only">
 				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" class="nav-icon-link">
-					<mdui-icon name="train"></mdui-icon> 开往
+					<span class="material-icons nav-mi">train</span> 开往
 				</a>
 			</div>
 
-			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题">
+			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题" title="切换主题">
 				<span class="material-icons" id="theme-icon">light_mode</span>
 			</button>
 
@@ -85,11 +83,334 @@
 			</a>
 		</div>
 	</nav>
-	<div class="path-nav" id="path-nav"><a href="/">首页</a></div>
+
+
 	<div class="content-container">
-		<div id="main-content" class="markdown-body"><h1>Hello</h1>
+		<div id="main-content" class="markdown-body">
+<div class="home-header">
+	<div class="home-intro"><h1>Hello</h1>
 <p>这里是 Serialist 的博客。</p>
 </div>
+	<div class="view-switcher" role="tablist" aria-label="首页视图切换">
+		<button type="button" class="view-btn active" data-view="posts" role="tab" aria-selected="true">文章</button>
+		<button type="button" class="view-btn" data-view="archive" role="tab" aria-selected="false">归档</button>
+	</div>
+</div>
+
+<div class="home-feed" id="home-feed">
+	<section class="feed-year-group">
+		<h2 class="feed-year">2026</h2>
+		<ul class="feed-list">
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">10-20</span>
+					<a class="feed-title" href="/blog/04db06ca/">深圳八月夏</a>
+					<span class="feed-date-full">2026-10-20</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">是的我在10月底发8月的内容 深圳湾体育中心春茧体育馆，骑10分钟自行车就能到海边。春茧很大很漂亮，来到这里有一种近乎朝圣的情绪，难以用言语表达。 八月是难以找到的梦，梦醒怅然若失。 深圳的八月带着南方海边城市的湿热，但并不难以接受，比长沙的闷热潮湿好一点。 深圳确实是大城市。高…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">07-09</span>
+					<a class="feed-title" href="/blog/fbeca571/">c 与 cpp 混合编译</a>
+					<span class="feed-date-full">2026-07-09</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">为什么不能直接编译 必然不行，问题出现在编译的链接环节。 cpp 中有 c 没有的语法，如类、模板等等 cpp 有 名字粉碎 （name mangling）机制，和 c 编译器生成符号不同，这会导致链接（link）过程中出现 等错误 如 ，会被 cpp 编译成类似 的名字 而 c…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">07-09</span>
+					<a class="feed-title" href="/blog/64c824f1/">编译器关键字</a>
+					<span class="feed-date-full">2026-07-09</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">各种编译器会自己定义一些关键字，他们不是标准语法（c99、c++11）中的，而是编译器自己的一些编译和优化操作。 字节对齐 在嵌入式开发中，内存对齐（Alignment）与打包（Packing）是决定数据结构在内存中如何排列的关键。理解 和 的区别，以及 C99/C++11 对其…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">07-09</span>
+					<a class="feed-title" href="/blog/32200a32/">constexpr 和 inline</a>
+					<span class="feed-date-full">2026-07-09</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">inline inline作用有二： 链接可重复（首要）：允许函数定义多次，但会合并为一个，避免重定义 内联展开提示（次要）：建议编译器内联展开，也就是直接把函数嵌入到调用处 inline使用场景： 可重复实现：实现在h，hpp的函数，如果类方法，或直接写进去的函数 （实现在hp…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">07-06</span>
+					<a class="feed-title" href="/blog/dbe1869a/">卡尔曼滤波</a>
+					<span class="feed-date-full">2026-07-06</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">卡尔曼是一种递归、考虑噪声后的最优估计的、状态观测器。 卡尔曼滤波可以去除噪声，通过动态融合预测和测量的信息，实现对系统真实状态的估计。 应用范围：信号处理、导航与定位（如GPS轨迹优化）、机器人控制、传感器数据融合等。 基本工作原理： 用之前数据预测下个数据（基于系统模型的预测…</p>
+						<div class="feed-tags">
+							<a class="tag-pill" href="/search/?tag=%E5%B5%8C%E5%85%A5%E5%BC%8F">#嵌入式</a>
+							<a class="tag-pill" href="/search/?tag=%E7%AE%97%E6%B3%95">#算法</a>
+						</div>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">06-25</span>
+					<a class="feed-title" href="/blog/bc01e292/">无风无日夏至雨沥沥</a>
+					<span class="feed-date-full">2026-06-25</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">2026，生日快乐。 遗憾是春留给夏的落花，风融化不敢诀别春的我。 明天会更好吗？</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">05-10</span>
+					<a class="feed-title" href="/blog/b174dbaf/">STM32 芯片锁死的解决</a>
+					<span class="feed-date-full">2026-05-10</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">原因 没设置烧录方式，导致sw烧录口无法用 串口烧录法 可解决没设debug为sw造成的问题。 下载 FlyMcu 将 BOOT 0 引脚接高电平 编译二进制 hex 源文件 在 flymcu 中选择 hex文件 把 stm32 的串口用 TTL 转 USB 模块连接电脑 设置…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">04-30</span>
+					<a class="feed-title" href="/blog/688320fc/">使用 ffmpeg 简单压缩视频</a>
+					<span class="feed-date-full">2026-04-30</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">ffmpeg是一个相当优秀的、开源的、音频视频图片处理框架。 因为英语课需要做presentation并拍视频但是手机默认画质高导致视频太大上无法上传学校课程平台网站所以顺便了解了ffmpeg其实还是很好用的。 使用参数说明 ffmpeg 用命令行执行，如： 后加输入文件 ，命令…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">04-12</span>
+					<a class="feed-title" href="/blog/d1b1051f/">奇淫巧技 in C</a>
+					<span class="feed-date-full">2026-04-12</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">其实只是一些语法糖，并不是奇淫巧技。但不能因为重心放在研究语法技巧，而遗忘真正的事情。 C99 复合字面量 复合，指可用于数组、结构体。结构体可以指定成员（参考下面） C99 特性。不过现在环境都支持 C99 吧 本质是创建匿名变量，其实可以用类似 来当变量使，但是及其不建议，当…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">04-12</span>
+					<a class="feed-title" href="/blog/e23e7e4c/">Markdown、Tex和Mermaid</a>
+					<span class="feed-date-full">2026-04-12</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">介绍 Markdown 是一种简单的标记语言，他比 HTML 更简单，更易读，而且可以渲染为 HTML。 Tex 是一种常用于公式排版的语言，常用于论文等需要数学物理公式的文档。他也可以被渲染，不过往往渲染为 pdf。 Mermaid 是一种能表示图标的语言，你可以通过它画一些简…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">04-10</span>
+					<a class="feed-title" href="/blog/8f6419bb/">博客踩坑记录</a>
+					<span class="feed-date-full">2026-04-10</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">Typora 相关配置 Markdown 编辑器有很多，如常常用于写笔记的 Obsidian。但最终我选用了鉴于 Typora，因为他更轻量一点。 Markdown 相关内容请看本站文章 Markdown、Tex和Mermaid 。 在菜单的 中进行设置。我开启的设置有 数学公式…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">03-13</span>
+					<a class="feed-title" href="/blog/3deea09a/">PID 控制器 - 1</a>
+					<span class="feed-date-full">2026-03-13</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">PID，比例-微分-积分控制，是大部分控制人的第一课。 从 PID 开始，“电控” 不再只是电子电路、寄存器和代码，而是建立在此基础上的控制，成为真正的电 控 。 通过 PID 控制算法，你可以很容易的控制电机旋转、平衡车等许多以前难以控制的系统。 控制是什么 控制就是通过某种方…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">02-06</span>
+					<a class="feed-title" href="/blog/b68bdea0/">模、余数、取整</a>
+					<span class="feed-date-full">2026-02-06</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">取整 取模包括很多种。 floor 向下取整（数学符号： ） ceil 向上取整（数学符号： ） round 四舍五入（你会的） trunc 截断取整：直接抛弃小数部分 模和余数 数论中，求余数（remainder）和取模运算（mod）是完全相同的： 编程实现应当为： 但是在编程…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">01-21</span>
+					<a class="feed-title" href="/blog/bc94e4fe/">技术之外</a>
+					<span class="feed-date-full">2026-01-21</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">RM 开源资料汇总 持续更新ing 前言 多用搜索引擎，多找一些文章看，如博客园、CSDN、知乎、个人博客，个人网站 多看 RM 官方论坛 ，学会看开源，有时候自己的经验和奇思妙想，已经是现有的理论了，少走弯路不造不必要的轮子 技术之外 提问的智慧 【提问的艺术】RM版 数学与控…</p>
+						<div class="feed-tags">
+							<a class="tag-pill" href="/search/?tag=robomaster">#robomaster</a>
+						</div>
+					</div>
+				</div>
+			</li>
+		</ul>
+	</section>
+	<section class="feed-year-group">
+		<h2 class="feed-year">2025</h2>
+		<ul class="feed-list">
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">11-25</span>
+					<a class="feed-title" href="/blog/eae5e989/">RM物资目录</a>
+					<span class="feed-date-full">2025-11-25</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">持续更新ing 电机和电调 M3508 &amp; C620 官网链接： M3508减速电机套装 最常见的直流减速电机，提供动力。 通常作为轮毂电机，驱动底盘运动 减速箱可拆卸，无减速箱时可用做发射的摩擦轮电机 搭配 C620 电调（右侧），与电机之间由 7pin GH1.25 编码器线…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">11-25</span>
+					<a class="feed-title" href="/blog/0d311a96/">中国业余无线电发展史</a>
+					<span class="feed-date-full">2025-11-25</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">业余无线电通信是是一项鼓励人们去从事无线电收信和发信实践的业余兴趣爱好活动。业余无线电爱好者系指经正式批准的、对无线电技术有兴趣的人，其兴趣纯系个人爱好而不涉及谋取利润 在1893年，特斯拉第一次公开展示无线电通信来，业余无线电活动便应运而生。二十世纪三十年代，中国逐渐开始了业余…</p>
+						<div class="feed-tags">
+							<a class="tag-pill" href="/search/?tag=hamradio">#hamradio</a>
+						</div>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">10-18</span>
+					<a class="feed-title" href="/blog/1c36e554/">更新日志（Change Log）指南</a>
+					<span class="feed-date-full">2025-10-18</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">迭代和团队开发中，为了让代码改动更加显而易见，一般需要在项目文件下添加一个更新日志。 更新日志，防止你的版本们变得疯狂。否则，我们可能要去再痛苦的读代码，这是一件成本很大的事。 你每一次改动后的更新日志，是对其他人是友善，也是对自己的谅解。 是什么 用来记录你对代码的改动。 规范…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">10-06</span>
+					<a class="feed-title" href="/blog/aca28725/">大小端字节序</a>
+					<span class="feed-date-full">2025-10-06</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">在数据储存中： 数据 低 位 对 地址低位，称为 小端模式 ； 数据 高 位 对 地址低位，称为 大端模式 。 STM32 单片机使用小端模式。 三个神秘代码 下面有三段代码，用于拆分 uint16_t 到 uint8_t，为了使用串口发送。 请分析 buf[1] 和 buf[2…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">08-24</span>
+					<a class="feed-title" href="/blog/3b321076/">操作证和电台执照</a>
+					<span class="feed-date-full">2025-08-24</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">为了和其他爱好者通联，你需要获得 业余电台操作证 和 业余电台执照 。 操作证和执照的作用可以类比驾驶证和车牌照： 参加考试获得A、B、C类的操作证，就可以使用对应类别的电台（其他人的电台也可以，称为客席发射） 申请获得电台执照，你就可以获得呼号（相当于车牌照），可以使用这个电台…</p>
+						<div class="feed-tags">
+							<a class="tag-pill" href="/search/?tag=hamradio">#hamradio</a>
+						</div>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">08-16</span>
+					<a class="feed-title" href="/blog/b681fd0b/">版本号</a>
+					<span class="feed-date-full">2025-08-16</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">版本号一般形如： ，它包括： 前缀 vversion 版本的缩写。 主版本号（v 2 .1.3.20250412_alpha） 当功能模块有较大的变动，比如增加模块或是整体架构发生变化。此版本号由项目经理决定是否修改。 副版本号（v2. 1 .3.20250412_alpha）…</p>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">07-21</span>
+					<a class="feed-title" href="/blog/df492585/">业余无线电入门指南</a>
+					<span class="feed-date-full">2025-07-21</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">尽管我们或许都听过影视剧中滴答滴答的电报，读过马可尼使用无线电通信的故事。但可能你从未了解过，在这个时代，还有一群热衷于技术的人们自己动手架设天线、操控电台、使用无线电通信，DIY 各种无线电设备。他们遍布所有频率、所有地区（甚至是南极和空间站）。 什么是业余无线电？为什么要玩业…</p>
+						<div class="feed-tags">
+							<a class="tag-pill" href="/search/?tag=hamradio">#hamradio</a>
+						</div>
+					</div>
+				</div>
+			</li>
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">01-21</span>
+					<a class="feed-title" href="/blog/dcd9c7c5/">CSS 入门</a>
+					<span class="feed-date-full">2025-01-21</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">CSS是什么 CSS 定义了 如何显示 HTML 元素。 因为多个样式定义可层叠为一个，所以叫层叠样式表（ C ascading S tyle S heets）。 CSS在 MDN 上的定义： 层叠样式表 （Cascading Style Sheets，缩写为 CSS ）是一种样…</p>
+					</div>
+				</div>
+			</li>
+		</ul>
+	</section>
+	<section class="feed-year-group">
+		<h2 class="feed-year">2024</h2>
+		<ul class="feed-list">
+			<li class="feed-item">
+				<div class="feed-row">
+					<span class="feed-date-short">10-05</span>
+					<a class="feed-title" href="/blog/828c954d/">hello world</a>
+					<span class="feed-date-full">2024-10-05</span>
+				</div>
+				<div class="feed-details">
+					<div class="feed-details-inner">
+						<p class="feed-excerpt">Welcome to Serialist‘s!!! hello world 关于网站 虽然写的创建时间是 2024-10-05，但其实只有上面这两行是。这两行是整理电脑时，找到的 serialist.top 域名下的第一个 index.html。为了纪念就把这两行当作创建时间吧。…</p>
+						<div class="feed-tags">
+							<a class="tag-pill" href="/search/?tag=helloworld">#helloworld</a>
+							<a class="tag-pill" href="/search/?tag=blog">#blog</a>
+						</div>
+					</div>
+				</div>
+			</li>
+		</ul>
+	</section>
+</div>
+		</div>
 	</div>
 
 	<img data-src="/assets/image/sirinkawaii.webp" class="sirinkawaii" id="sirinkawaii" alt="">
@@ -101,9 +422,7 @@
 		</div>
 	</footer>
 
-	
 	<script src="/assets/script/config.js"></script>
-	
 	<script src="/assets/script/site.js" defer></script>
 </body>
 

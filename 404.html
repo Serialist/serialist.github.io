@@ -11,13 +11,10 @@
 	<title>404 - 页面未找到</title>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="preconnect" href="https://unpkg.com" crossorigin>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-	<link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
 	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-	<script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.min.css"
 		id="markdown-style">
 	<script>
@@ -40,10 +37,11 @@
 		<div class="drawer-content">
 			<div class="drawer-header">菜单</div>
 			<div class="drawer-links">
+				<a href="/">首页</a>
+				<a href="/search/">搜索</a>
 				<a href="/about/">关于</a>
-				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
-				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"> 开往 </a>
+				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往</a>
 				<a href="/rss.xml" target="_blank" rel="noopener">RSS</a>
 			</div>
 		</div>
@@ -59,19 +57,19 @@
 			</button>
 			<a href="/" class="nav-logo" id="site-logo">Serialist</a>
 			<div class="nav-links desktop-only">
+				<a href="/search/">搜索</a>
 				<a href="/about/">关于</a>
-				<a href="/blog/">博客</a>
 				<a href="/friend/">友链</a>
 			</div>
 		</div>
 		<div class="nav-right">
 			<div class="nav-links desktop-only">
 				<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" class="nav-icon-link">
-					<mdui-icon name="train"></mdui-icon> 开往
+					<span class="material-icons nav-mi">train</span> 开往
 				</a>
 			</div>
 
-			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题">
+			<button id="theme-toggle" class="theme-switch-btn" aria-label="切换主题" title="切换主题">
 				<span class="material-icons" id="theme-icon">light_mode</span>
 			</button>
 
@@ -85,11 +83,15 @@
 			</a>
 		</div>
 	</nav>
-	<div class="path-nav" id="path-nav"><a href="/">首页</a><span>/</span><span>404</span></div>
+
+	<div class="path-nav" id="path-nav">
+		<a href="/">首页</a><span class="path-sep">/</span><span class="path-current">404</span></div>
+
 	<div class="content-container">
-		<div id="main-content" class="markdown-body"><h1 class="notfound">Σ( °△ ° ||) 居然什么都没找到！</h1>
+		<div id="main-content" class="markdown-body">
+<h1 class="notfound">Σ( °△ ° ||) 居然什么都没找到！</h1>
 <p><a href="https://www.serialist.top">回到首页</a></p>
-</div>
+		</div>
 	</div>
 
 	<img data-src="/assets/image/sirinkawaii.webp" class="sirinkawaii" id="sirinkawaii" alt="">
@@ -101,9 +103,7 @@
 		</div>
 	</footer>
 
-	
 	<script src="/assets/script/config.js"></script>
-	
 	<script src="/assets/script/site.js" defer></script>
 </body>
 
