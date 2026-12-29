@@ -235,6 +235,15 @@ html.dark-mode .github-mark {
 	filter: invert(1);
 }
 
+.foreverblog-icon {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	background-color: currentColor;
+	-webkit-mask: url('/assets/image/foreverblog.svg') no-repeat center / contain;
+	mask: url('/assets/image/foreverblog.svg') no-repeat center / contain;
+}
+
 /* --- 面包屑路径导航（仅子页与文章页显示） --- */
 .path-nav {
 	max-width: var(--content-container-width);
