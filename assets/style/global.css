@@ -235,21 +235,6 @@ html.dark-mode .github-mark {
 	filter: invert(1);
 }
 
-.foreverblog-logo {
-	width: auto;
-	height: 26px;
-	display: block;
-}
-
-.foreverblog-dark,
-html.dark-mode .foreverblog-light {
-	display: none;
-}
-
-html.dark-mode .foreverblog-dark {
-	display: block;
-}
-
 /* --- 面包屑路径导航（仅子页与文章页显示） --- */
 .path-nav {
 	max-width: var(--content-container-width);
